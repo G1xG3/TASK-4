@@ -35,19 +35,5 @@ Logistic regression computes a linear score z = w·x + b and passes it through s
 
 ![Sigmoid](outputs/sigmoid.png)
 
-## Interview questions
-**1. Logistic vs linear regression?** Linear regression predicts a continuous value and is usually fit by least squares. Logistic regression predicts the probability of a class by applying the sigmoid to a linear score, and is fit by minimizing log loss (maximum likelihood).
-
-**2. What is the sigmoid function?** 1 / (1 + e^-z), an S-shaped curve that maps any real number into (0, 1).
-
-**3. Precision vs recall?** Precision = TP / (TP + FP): of those predicted positive, how many are. Recall = TP / (TP + FN): of the actual positives, how many were found.
-
-**4. What is the ROC-AUC curve?** ROC plots true positive rate against false positive rate at every threshold. AUC is the area under it: 0.5 is random, 1.0 is perfect. It equals the chance that a random positive is scored above a random negative.
-
-**5. What is the confusion matrix?** A table of actual vs predicted classes: true positives, true negatives, false positives, false negatives.
-
-**6. What if classes are imbalanced?** Accuracy becomes misleading and the model may favour the majority class. Use precision, recall, F1 or the precision-recall curve, class_weight="balanced", over/under-sampling (training data only), or threshold tuning.
-
-**7. How do you choose the threshold?** From the cost of each error type, using validation data rather than test data. Lower it when missing a positive is costly; raise it when false alarms are costly. F-scores or the ROC / precision-recall curves help.
 
 **8. Can it do multi-class?** Yes, with one-vs-rest (one classifier per class) or multinomial (softmax) logistic regression.
